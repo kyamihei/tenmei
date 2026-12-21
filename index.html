@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#09151b">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sG3KUWULxqEmhrejvNy9Hx6keKBIKFFhE/Dq96jwdP8='; style-src 'sha256-/m1zrE9vGRQ11NeaywzAJa5rz2Zz1O0AUUzEoWhB9j8='; img-src 'self' data: https://tenmei-playtest.onrender.com/battle/sun.svg; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TZS4Fvw3SBd+eDUtVZrjpJB03+UuRebLBdrS/G2PKfc='; style-src 'sha256-/m1zrE9vGRQ11NeaywzAJa5rz2Zz1O0AUUzEoWhB9j8='; img-src 'self' data: https://tenmei-playtest.onrender.com/battle/sun.svg; base-uri 'none'; form-action 'none'">
 <title>天命　風鳴原の戦い</title>
 <meta name="description" content="二千の兵を率いる総大将として、友達と一対一の合戦へ。対戦もライブ観戦もスマホのブラウザで。">
 <meta property="og:title" content="天命 ｜ 風鳴原の戦い">
@@ -82,6 +82,8 @@ button{font:inherit;cursor:pointer;display:inline-flex;align-items:center;min-he
 <script>(() => {
  'use strict'
  const game = 'https://tenmei-playtest.onrender.com/battle/'
+ // A public replay or one of three training questions may cross to the fixed game URL.
+ const scene = /^#scene\/(sample|[\w-]{16}\.[\w-]{16})\/(0|[1-9]\d{0,2}|[1-6]\d{3}|7[01]\d{2}|7200)\/([012])\/([dfe])(?:([ucmt])(0|[1-9]\d{0,4}))?$|^#move\/([123])$/.exec(window.location.hash)?.[0] || ''
  const heading = document.getElementById('status')
  const detail = document.getElementById('detail')
  const again = document.getElementById('again')
@@ -135,7 +137,7 @@ button{font:inherit;cursor:pointer;display:inline-flex;align-items:center;min-he
    if(ok && (confirmed||(attempts===1 && deadline-Date.now()>118000))){
     state = 'leaving'
     message('戦場の準備が整いました','本編に移動します。')
-    window.location.replace(game)
+    window.location.replace(game+scene)
     return
    }
    if(!ok && deadline-Date.now()<108000){
