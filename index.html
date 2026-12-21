@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09151b">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sG3KUWULxqEmhrejvNy9Hx6keKBIKFFhE/Dq96jwdP8='; style-src 'sha256-/m1zrE9vGRQ11NeaywzAJa5rz2Zz1O0AUUzEoWhB9j8='; img-src 'self' data: https://tenmei-playtest.onrender.com/battle/sun.svg; base-uri 'none'; form-action 'none'">
+<title>天命　風鳴原の戦い</title>
+<meta name="description" content="二千の兵を率いる総大将として、友達と一対一の合戦へ。対戦もライブ観戦もスマホのブラウザで。">
+<meta property="og:title" content="天命 ｜ 風鳴原の戦い">
+<meta property="og:description" content="三つの戦線を動かし、敵の本陣を奪え。スマホで友達と対戦・ライブ観戦。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://kyamihei.github.io/tenmei/">
+<meta property="og:image" content="https://kyamihei.github.io/tenmei/land.webp">
+<meta property="og:image:alt" content="夕焼けの平原に向かい合う二つの軍勢">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--field:url(./land.webp);color-scheme:dark;background:#09151b;color:#fff1d6;font:16px/1.7 "Yu Gothic UI","Hiragino Sans",Meiryo,sans-serif;-webkit-text-size-adjust:100%}
+body,h1,h2,p{margin:0}
+body{display:flex;align-items:center;min-height:100vh;min-height:100svh;padding:max(22px,env(safe-area-inset-top)) max(6vw,env(safe-area-inset-right)) max(25px,env(safe-area-inset-bottom)) max(7.8vw,env(safe-area-inset-left));
+background:linear-gradient(90deg,#030e14e8,#08141bb5 27%,transparent 75%),linear-gradient(0deg,#071117e6,transparent 55%),var(--field) center/cover no-repeat}
+main{width:min(100%,420px);text-shadow:0 2px 7px #03090b}
+header{display:flex;align-items:center;color:#f1d08f;font-weight:650;font-size:13px;letter-spacing:.16em;gap:12px}
+svg{width:25px;fill:none;stroke:currentColor;stroke-width:1.5}
+header:after{content:"";width:55px;height:1px;background:linear-gradient(90deg,#c79e5b,transparent)}
+h1,h2{font-family:"Yu Mincho","Hiragino Mincho ProN","MS PMincho",serif}
+h1{font-size:clamp(88px,14vh,158px);text-indent:-.04em;line-height:1.2;margin-top:.13em;letter-spacing:.12em;color:#f9dfa8}
+h2{display:flex;gap:14px;align-items:center;font-size:clamp(20px,3.2vh,30px);letter-spacing:.27em;margin-top:.4em}
+h2:before,h2:after{content:"";width:40px;height:1px;background:#cbb07d}
+section{margin-top:clamp(34px,7vh,72px);max-width:340px;min-height:142px}
+.line{height:2px;background:#dbc28e40;position:relative;overflow:hidden;margin:0 0 22px}
+.line:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#e4aa59,#fff3b9,transparent);animation:signal 2.2s ease-in-out infinite}
+@keyframes signal{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){.line:before{animation:none}}
+.stopped .line:before{animation:none;background:#c68560}
+strong{display:block;font-size:18px;letter-spacing:.08em;color:#ffe3ae}
+p{font-size:14px;margin:6px 0 12px;color:#e2e7df}
+button{font:inherit;cursor:pointer;display:inline-flex;align-items:center;min-height:46px;text-underline-offset:4px;color:#e4d3af;font-size:14px}
+#again{padding:0 18px;background:#812e1b;border:1px solid #dbaf64;border-radius:3px;color:#ffedc9;text-decoration:none;margin-right:20px}
+[hidden]{display:none}
+@media(max-width:720px) and (orientation:portrait){
+ body{align-items:end;padding-left:6vw;padding-right:6vw;padding-bottom:max(7vh,env(safe-area-inset-bottom));
+ background:linear-gradient(0deg,#081216 0%,#09151bf7 28%,#11181980 53%,transparent 76%),linear-gradient(90deg,#0b1114b3,transparent 80%),var(--field) 79% 0/auto 70% no-repeat}
+ main{padding-top:20vh;margin:0 auto}header{font-size:11px;letter-spacing:.09em;gap:8px}
+ h1{font-size:clamp(64px,10.7vh,104px);letter-spacing:.07em}
+ h2{font-size:21px;gap:10px;letter-spacing:.17em}h2:before,h2:after{width:30px}
+ section{margin-top:clamp(26px,7vh,64px)}
+}
+@media(max-height:520px){
+ body{padding-block:12px}h1{font-size:clamp(46px,14vh,74px)}h2{font-size:17px;margin-top:0}header{font-size:10px}svg{width:20px}
+ section{margin-top:14px;max-width:48vw}.line{margin-bottom:10px}
+ section{min-height:0}strong{font-size:16px}p{font-size:13px;margin-bottom:4px}
+}
+@media(max-width:360px){strong{letter-spacing:.01em;font-size:16px}p{font-size:13px}}
+</style>
+
+</head>
+<body>
+<main>
+<header>
+<svg aria-hidden="true" viewBox="0 0 28 28">
+<path d="M14 1 17 7 23 5 21 11 27 14 21 17 23 23 17 21 14 27 11 21 5 23 7 17 1 14 7 11 5 5 11 7Z"/>
+<circle r="5" cx="14" cy="14"/>
+</svg>
+一対一　合戦シミュレーション</header>
+<h1>天命</h1>
+<h2>風鳴原の戦い</h2>
+<section>
+<div class="line"></div>
+<div role="status" aria-live="polite" aria-atomic="true">
+<strong id="status">戦場を準備しています</strong>
+<p id="detail">準備が整うと自動で本編が開きます。<br>起動に約1分かかることがあります。</p>
+</div>
+<noscript>対戦にはJavaScriptが必要です。</noscript>
+<button type="button" id="again" hidden>再試行</button>
+</section>
+</main>
+<script>(() => {
+ 'use strict'
+ const game = 'https://tenmei-playtest.onrender.com/battle/'
+ const heading = document.getElementById('status')
+ const detail = document.getElementById('detail')
+ const again = document.getElementById('again')
+ const initialHeading = heading.textContent
+ const initialDetail = detail.cloneNode(true)
+ let state = 'idle',deadline = 0,attempts = 0,confirmed = false
+ let timer,probe
+ function cancel(){
+  clearTimeout(timer)
+  if(probe){
+   probe.onload = probe.onerror = null
+   probe.removeAttribute('src')
+   probe = null
+  }
+ }
+ function pause(){
+  if(state!=='running')return
+  cancel()
+  confirmed = false
+  state = 'paused'
+ }
+ function message(title,description){
+  if(heading.textContent!==title)heading.textContent = title
+  if(detail.textContent!==description)detail.textContent = description
+ }
+ function stop(){
+  cancel()
+  state = 'stopped'
+  document.body.classList.add('stopped')
+  message('戦場に接続できませんでした','通信を確認してから再試行してください。')
+  again.hidden = false
+ }
+ function check(){
+  if(state!=='running')return
+  if(document.hidden)return pause()
+  const remaining = deadline-Date.now()
+  if(remaining<=0||attempts>=28)return stop()
+  cancel()
+  if(navigator.onLine===false){
+   state = 'offline'
+   confirmed = false
+   message('通信の回復を待っています','接続が戻ると、戦場の準備を再開します。')
+   return
+  }
+  const image = probe = new Image()
+  image.referrerPolicy = 'no-referrer'
+  function finish(ok){
+   if(image!==probe || state!=='running')return
+   cancel()
+   if(document.hidden)return pause()
+   if(ok && (confirmed||(attempts===1 && deadline-Date.now()>118000))){
+    state = 'leaving'
+    message('戦場の準備が整いました','本編に移動します。')
+    window.location.replace(game)
+    return
+   }
+   if(!ok && deadline-Date.now()<108000){
+    message('戦場を起動しています','準備が整うと自動で本編が開きます。このままお待ちください。')
+   }
+   confirmed = ok
+   const wait = ok ? 450 : Math.min(5200,1250*attempts)
+   timer = setTimeout(check,Math.min(wait,Math.max(0,deadline-Date.now())))
+  }
+  image.onerror = ()=>finish(false)
+  image.onload = ()=>finish(image.naturalWidth===28&&image.naturalHeight===28)
+  attempts++
+  timer = setTimeout(()=>finish(false),Math.min(8500,remaining))
+  image.src = game+'sun.svg?start='+Date.now().toString(36)
+ }
+ function begin(){
+  cancel()
+  attempts = 0
+  confirmed = false
+  state = 'running'
+  deadline = Date.now()+120000
+  again.hidden = true
+  document.body.classList.remove('stopped')
+  heading.textContent = initialHeading
+  detail.replaceChildren(...initialDetail.cloneNode(true).childNodes)
+  check()
+ }
+ function resume(){
+  if(document.hidden)return
+  if(state==='offline'||state==='paused')begin()
+ }
+ again.addEventListener('click',begin)
+ window.addEventListener('offline',()=>{
+  if(state==='running')check()
+ })
+ window.addEventListener('online',resume)
+ document.addEventListener('visibilitychange',()=>document.hidden?pause():resume())
+ window.addEventListener('pagehide',pause)
+ window.addEventListener('pageshow',event=>{
+  if(event.persisted&&state==='leaving')begin()
+  else resume()
+ })
+ begin()
+})()
+</script>
+</body>
+</html>
